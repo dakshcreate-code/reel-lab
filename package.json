@@ -1,0 +1,31 @@
+{
+  "name": "reel-lab",
+  "productName": "Reel Lab",
+  "version": "1.0.0",
+  "description": "Instagram content planner — ideas, calendar, hooks, all in one place.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-builder --mac"
+  },
+  "author": "Reel Lab",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.reellab.app",
+    "productName": "Reel Lab",
+    "files": [
+      "main.js",
+      "index.html",
+      "style.css",
+      "script.js"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": ["dmg", "zip"]
+    }
+  }
+}

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reel Lab — IG Content Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="aurora">
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+</div>
+<div class="noise"></div>
+
+<header class="topbar">
+  <div class="brand"><span class="brand-icon">🎬</span> Reel<span class="brand-accent">Lab</span></div>
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="dashboard"><i class="fa-solid fa-chart-pie"></i><span>Dashboard</span></button>
+    <button class="tab-btn" data-tab="ideas"><i class="fa-solid fa-layer-group"></i><span>Ideas</span></button>
+    <button class="tab-btn" data-tab="calendar"><i class="fa-solid fa-calendar-days"></i><span>Calendar</span></button>
+    <button class="tab-btn" data-tab="hooks"><i class="fa-solid fa-bolt"></i><span>Hook Bank</span></button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="tab-panel active">
+    <div class="hero">
+      <h1>Plan your next <span class="grad-text">viral</span> drop.</h1>
+      <p>Ideas, scripts, hooks and your posting calendar — one crazy little command center.</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card" style="--i:0"><div class="stat-icon"><i class="fa-solid fa-lightbulb"></i></div><span class="stat-num" id="statTotal">0</span><span class="stat-label">Total Ideas</span></div>
+      <div class="stat-card" style="--i:1"><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div><span class="stat-num" id="statPosted">0</span><span class="stat-label">Posted</span></div>
+      <div class="stat-card" style="--i:2"><div class="stat-icon"><i class="fa-solid fa-clapperboard"></i></div><span class="stat-num" id="statQueue">0</span><span class="stat-label">In Pipeline</span></div>
+      <div class="stat-card" style="--i:3"><div class="stat-icon"><i class="fa-solid fa-bolt"></i></div><span class="stat-num" id="statHooks">0</span><span class="stat-label">Hooks Saved</span></div>
+    </div>
+
+    <div class="dash-columns">
+      <div class="dash-box">
+        <h3><i class="fa-solid fa-chart-simple"></i> By Category</h3>
+        <div id="catBreakdown" class="breakdown"></div>
+      </div>
+      <div class="dash-box">
+        <h3><i class="fa-solid fa-user"></i> By Face / No Face</h3>
+        <div id="faceBreakdown" class="breakdown"></div>
+      </div>
+    </div>
+
+    <div class="dash-box">
+      <h3><i class="fa-solid fa-forward"></i> Next up to film/post</h3>
+      <div id="upNext" class="up-next-list"></div>
+    </div>
+  </section>
+
+  <!-- IDEAS / KANBAN -->
+  <section id="ideas" class="tab-panel">
+    <div class="ideas-toolbar">
+      <div class="search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="searchInput" type="text" placeholder="Search ideas...">
+      </div>
+      <select id="filterCategory">
+        <option value="">All Categories</option>
+        <option value="AI Tips">AI Tips</option>
+        <option value="Design Prompts">Crazy Design Prompts</option>
+        <option value="Crazy Reel">Crazy / Viral Reel</option>
+        <option value="Other">Other</option>
+      </select>
+      <select id="filterFace">
+        <option value="">Face / No Face</option>
+        <option value="Face">Face</option>
+        <option value="No Face">No Face</option>
+        <option value="Either">Either</option>
+      </select>
+      <button id="openAddIdea" class="primary-btn"><i class="fa-solid fa-plus"></i> New Idea</button>
+    </div>
+
+    <div class="board" id="board">
+      <div class="board-col" data-status="Idea">
+        <h4><span>💡 Idea</span> <span class="count" data-count="Idea">0</span></h4>
+        <div class="col-list" id="col-Idea"></div>
+      </div>
+      <div class="board-col" data-status="Scripting">
+        <h4><span>✍️ Scripting</span> <span class="count" data-count="Scripting">0</span></h4>
+        <div class="col-list" id="col-Scripting"></div>
+      </div>
+      <div class="board-col" data-status="Filming">
+        <h4><span>🎥 Filming</span> <span class="count" data-count="Filming">0</span></h4>
+        <div class="col-list" id="col-Filming"></div>
+      </div>
+      <div class="board-col" data-status="Editing">
+        <h4><span>🎞️ Editing</span> <span class="count" data-count="Editing">0</span></h4>
+        <div class="col-list" id="col-Editing"></div>
+      </div>
+      <div class="board-col" data-status="Posted">
+        <h4><span>✅ Posted</span> <span class="count" data-count="Posted">0</span></h4>
+        <div class="col-list" id="col-Posted"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section id="calendar" class="tab-panel">
+    <div class="cal-toolbar">
+      <button id="prevWeek"><i class="fa-solid fa-chevron-left"></i> Prev</button>
+      <span id="weekLabel"></span>
+      <button id="nextWeek">Next <i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+    <div class="cal-grid" id="calGrid"></div>
+  </section>
+
+  <!-- HOOK BANK -->
+  <section id="hooks" class="tab-panel">
+    <div class="ideas-toolbar">
+      <div class="search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="hookSearch" type="text" placeholder="Search hooks...">
+      </div>
+      <button id="openAddHook" class="primary-btn"><i class="fa-solid fa-plus"></i> New Hook</button>
+    </div>
+    <div class="hook-list" id="hookList"></div>
+  </section>
+
+</main>
+
+<!-- Idea Modal -->
+<div class="modal-overlay" id="ideaModalOverlay">
+  <div class="modal">
+    <h3 id="ideaModalTitle">New Idea</h3>
+    <input type="hidden" id="ideaId">
+    <label>Title</label>
+    <input type="text" id="ideaTitleInput" placeholder="e.g. 3 AI prompts for cinematic portraits">
+    <label>Category</label>
+    <select id="ideaCategoryInput">
+      <option value="AI Tips">AI Tips</option>
+      <option value="Design Prompts">Crazy Design Prompts</option>
+      <option value="Crazy Reel">Crazy / Viral Reel</option>
+      <option value="Other">Other</option>
+    </select>
+    <label>Face / No Face</label>
+    <select id="ideaFaceInput">
+      <option value="No Face">No Face</option>
+      <option value="Face">Face</option>
+      <option value="Either">Either</option>
+    </select>
+    <label>Status</label>
+    <select id="ideaStatusInput">
+      <option value="Idea">Idea</option>
+      <option value="Scripting">Scripting</option>
+      <option value="Filming">Filming</option>
+      <option value="Editing">Editing</option>
+      <option value="Posted">Posted</option>
+    </select>
+    <label>Scheduled Date</label>
+    <input type="date" id="ideaDateInput">
+    <label>Notes / Script / Prompt</label>
+    <textarea id="ideaNotesInput" rows="4" placeholder="Hook, script, AI prompt, reference links..."></textarea>
+    <div class="modal-actions">
+      <button id="deleteIdeaBtn" class="danger-btn"><i class="fa-solid fa-trash"></i> Delete</button>
+      <div>
+        <button id="cancelIdeaBtn" class="ghost-btn">Cancel</button>
+        <button id="saveIdeaBtn" class="primary-btn">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Hook Modal -->
+<div class="modal-overlay" id="hookModalOverlay">
+  <div class="modal">
+    <h3 id="hookModalTitle">New Hook</h3>
+    <input type="hidden" id="hookId">
+    <label>Hook line</label>
+    <textarea id="hookTextInput" rows="3" placeholder="e.g. Stop scrolling if you use ChatGPT wrong..."></textarea>
+    <label>Tag</label>
+    <input type="text" id="hookTagInput" placeholder="e.g. curiosity, shock, relatable">
+    <div class="modal-actions">
+      <button id="deleteHookBtn" class="danger-btn"><i class="fa-solid fa-trash"></i> Delete</button>
+      <div>
+        <button id="cancelHookBtn" class="ghost-btn">Cancel</button>
+        <button id="saveHookBtn" class="primary-btn">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
