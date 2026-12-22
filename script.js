@@ -28,30 +28,6 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
-// ---------- Confetti ----------
-function burstConfetti() {
-  const colors = ['#ff2d78', '#7c5cff', '#00e0b8', '#ffb02d'];
-  for (let i = 0; i < 28; i++) {
-    const piece = document.createElement('div');
-    const size = 6 + Math.random() * 6;
-    piece.style.cssText = `
-      position:fixed; z-index:3000; pointer-events:none;
-      left:${Math.random() * 100}vw; top:-20px;
-      width:${size}px; height:${size * 0.4}px;
-      background:${colors[i % colors.length]};
-      opacity:0.9; border-radius:2px;
-      transform:rotate(${Math.random() * 360}deg);
-    `;
-    document.body.appendChild(piece);
-    const duration = 1400 + Math.random() * 900;
-    const drift = (Math.random() - 0.5) * 200;
-    piece.animate([
-      { transform: piece.style.transform, top: '-20px', opacity: 1 },
-      { transform: `rotate(${Math.random() * 720}deg) translateX(${drift}px)`, top: '100vh', opacity: 0 }
-    ], { duration, easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = () => piece.remove();
-  }
-}
-
 // ---------- Tabs ----------
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -120,16 +96,14 @@ document.getElementById('saveIdeaBtn').addEventListener('click', () => {
     date: ideaDateInput.value,
     notes: ideaNotesInput.value.trim(),
   };
-  const wasPosted = ideaId.value && state.ideas.find(i => i.id === ideaId.value)?.status === 'Posted';
   if (ideaId.value) {
     const idea = state.ideas.find(i => i.id === ideaId.value);
     Object.assign(idea, data);
-    showToast('Idea updated ✨');
+    showToast('Idea updated');
   } else {
     state.ideas.push({ id: uid(), createdAt: Date.now(), ...data });
-    showToast('Idea added to the board 🚀');
+    showToast('Idea added');
   }
-  if (data.status === 'Posted' && !wasPosted) burstConfetti();
   saveData();
   closeIdeaModal();
   renderBoard(); renderDashboard(); renderCalendar();
@@ -211,11 +185,9 @@ document.querySelectorAll('.col-list').forEach(col => {
     const idea = state.ideas.find(i => i.id === id);
     if (idea) {
       const newStatus = col.id.replace('col-', '');
-      const wasPosted = idea.status === 'Posted';
       idea.status = newStatus;
       saveData();
-      if (newStatus === 'Posted' && !wasPosted) { burstConfetti(); showToast('Posted! Let\'s goooo 🔥'); }
-      else showToast(`Moved to ${newStatus}`);
+      showToast(`Moved to ${newStatus}`);
       renderBoard(); renderDashboard();
     }
   });
